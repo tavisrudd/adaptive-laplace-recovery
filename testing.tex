@@ -1,0 +1,195 @@
+\section{When the axes suffice}\label{sec:testing}\ReaderFocus{thm:testing}
+
+The example in Figure~\ref{fig:axes} leaves open a different use
+of the axis data. Could they tell us that \emph{some} short sum fits
+the surface, even when they do not tell us which sum to use?
+
+\begin{definition}[Planar promise]\label{def:promise}
+\uses{def:model}
+Let $d=2$. A positive sum has terms $a e^{-\lambda\cdot x}$
+with $a>0$. Free rates can be any real vectors. Original rates
+must belong to the disclosed set. Fix a sufficiently small absolute
+constant $c>0$. The input satisfies one of the following conditions.
+\begin{enumerate}
+\item A probability on at most two original sites gives uniform
+log error at most $t$.
+\item At uniform log error $8t$, every positive sum with free rates
+requires at least $c t^{-1}\log(1/t)$ terms and every positive sum
+with original rates requires at least $c t^{-1}(\log(1/t))^{3/2}$ terms.
+\end{enumerate}
+In the second case the coefficients need not sum to one.
+Take $t$ sufficiently small that both lower bounds exceed two.
+\end{definition}
+
+\begin{theorem}[Testing in rounds]\label{thm:testing}
+\uses{def:promise,def:model}
+Under Definition~\ref{def:promise}, the optimal worst-case expected
+number of queries for identifying the case with success probability
+at least $2/3$ on each input is
+\[
+                  \Theta_{t,k}(s W^{1/s}).
+\]
+The round and precision conventions of Theorem~\ref{thm:recovery}
+apply. The upper bound uses only the axes.
+\end{theorem}
+\uses{lem:brackets,lem:witness,lem:cloud,prop:hiding}
+
+One batch costs order $W$ and two cost order $\sqrt W$. In contrast,
+the joint grid in the recovery proof can have order $W^2$ points in
+one batch. The saving comes from using the true law in an existence
+argument after the measurements have ended.
+
+\subsection{What an axis fit implies}\label{sec:fit}
+\begin{lemma}\label{lem:witness}
+\uses{def:model}
+Suppose the two marginal transforms are within $9t/8$ in value
+of those of a probability on at most two nonnegative rate pairs.
+Then a probability on $O(\log^4(1/t))$ original sites approximates
+$Z$ to uniform log error less than $8t$.
+\end{lemma}
+\begin{proof}
+On one axis write $F$ for the true transform and $G$ for the fit.
+Put $\delta=t/8$. For each positive fitted rate $v$ mark
+\[
+             [\delta/v,\log(1/\delta)/v]\cap[0,1].
+\]
+Off this union each fitted exponential drops by at most $\delta$
+on each gap. Thus $F$ drops by at most $2(9t/8)+\delta=19t/8$
+there. Split every gap at a point halving its true drop.
+The point need never be queried.
+
+Divide each marked component by successive doublings into intervals
+$[a,b]$ with $b\le2a$. There are $O(\log(1/t))$ intervals, since
+the endpoint ratio for a union of two overlapping intervals is at
+most the product of their ratios. Set $u=(a+b)/2$ and
+$J=\lceil\log(16/t)/\log 3\rceil$. For every $x\in[a,b]$,
+the function of the rate $v\mapsto e^{-xv}$ lies within
+$\epsilon=t/16$ uniformly on $v\ge0$ of the span of
+\[
+                     e^{-uv}(uv)^j,\qquad 0\le j<J.
+\]
+Indeed expand $e^{-(x-u)v}$ through degree $J-1$. Since
+$|x-u|\le u/3$, the error after multiplication by $e^{-uv}$ is
+at most $3^{-J} e^{-uv}\sum_{j\ge J}(uv)^j/j!\le\epsilon$.
+
+List these functions for all pieces, the constant one, and the
+exact exponentials at zero, one, the marked endpoints and the
+splitting points. Each axis needs $O(\log^2(1/t))$ functions.
+Match the true expectations of all products of one function from
+each list. By the affine dependence argument of
+Proposition~\ref{prop:upper}, a probability on $O(\log^4(1/t))$
+original sites suffices. Write $H$ for its transform.
+
+For this comparison extend both transforms to the square. Move
+a coordinate in a half-gap to its left endpoint. Each transform
+changes by at most the marginal drop $19t/16$, since both match the
+true marginal values at the endpoints. Both changes have the same
+sign. This costs at most $19t/16$ in the difference per coordinate.
+Leave coordinates in marked intervals alone. At the resulting point
+each exponential factor has an approximant of error at most
+$\epsilon$ and magnitude at most $1+\epsilon$. The product error
+is at most $2\epsilon+\epsilon^2$ under either law, and the product
+approximants have equal means. Thus
+\[
+     |Z-H|\le 19t/8+4\epsilon+2\epsilon^2<3t.
+\]
+On the triangle the log error is at most $3t/(2/5-3t)<8t$
+for $t<1/120$.
+\uses{prop:upper}
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:testing}]
+Use Lemma~\ref{lem:brackets} with $b=\lceil W^{1/s}\rceil$ and
+query just the two final lists. Accept the first case if a probability
+on at most two disclosed sites fits the retained axis replies within
+$t+2\eta$. For each pair this is an interval feasibility test on
+one weight. The first case passes since exponentiation on the
+nonpositive half-line is $1$-Lipschitz. In an accepted fit the true
+error at knots is at most $t+3\eta$. Between knots both functions
+are monotone and the true drop is at most $h+2\eta$, so their
+distance is at most $t+h+5\eta\le9t/8$. Lemma~\ref{lem:witness}
+rules out the second case for small $t$. Its short sum may have
+dependent coordinates and the test need never find it.
+\end{proof}
+
+\subsection{A test that still requires a search}\label{sec:cloud}
+We use the planar construction of \emph{Sampling and Compressing a
+Gibbs Family} \cite[Theorem 14.1 and Lemma 16.1]{Z2}. The issue here
+is stability. The lower bound for exact observations will add small
+masses at many sites. These extra sites must not give a shortcut
+to an approximation with original rates.
+
+\begin{lemma}[Stability of the planar example]\label{lem:cloud}
+\uses{def:promise}
+For small $t$ there are an integer $M$ and a probability $\nu$
+on $\{1,\ldots,M\}^2$ with the following property for all $U\ge2$.
+Suppose $Z$ is within $t/100$ in uniform value of the transform of
+half a unit mass at zero plus half the law of $U\lambda$ for
+$\lambda$ distributed as $\nu$. Suppose each disclosed site divided
+by $U$ either has a coordinate at most one or greater than $M$,
+or is a site of $\nu$ decreased by at most one in each coordinate.
+Then the second condition of Definition~\ref{def:promise} holds.
+\end{lemma}\ReaderCites{Z2}
+\begin{proof}
+The input from \cite[Lemma 16.1]{Z2} is a finite probability on
+the open unit square. Matching its masses on all rectangles
+$[0,x]\times[0,y]$ to within $400t$ requires order at least
+$t^{-1}\log(1/t)$ sites even for a finite signed measure, and at
+least a constant times $t^{-1}(\log(1/t))^{3/2}$ for a probability
+on the original support. Apply the lemma with tolerance $400t$.
+Rank each coordinate starting at one, keeping ties together.
+Let $N$ be the largest rank. Replace rank $i$ by $B^i$ for an
+integer $B\ge(100/t)^4$ to obtain $\nu$, and put $M=B^{N+1}$.
+
+For ranks $0\le i_1,i_2\le N$ let $T$ be half plus half the
+original cumulative mass through those ranks. At both points
+\[
+                x_j^\pm=U^{-1}B^{-i_j-1/2\pm1/4},
+                \qquad j=1,2,
+\]
+the ideal transform is within $2B^{-1/4}+e^{-B^{1/4}}$ of $T$.
+Indeed an included term has both exponent magnitudes at most
+$B^{-1/4}$ and an excluded term has one at least $B^{1/4}$.
+
+Let $G$ be any positive sum of log error at most $8t$.
+Then $G\le2$ and $|G-Z|\le16t$ for small $t$. Clip every negative
+rate coordinate to zero, giving $H$. For one term the loss divided
+by its coefficient is at most the exponential of the positive part
+of the exponent taken coordinatewise, minus one. Convexity with
+weights $x_1,x_2,1-x_1-x_2$ gives
+\[
+  0\le G(x)-H(x)\le
+  \sum_{j=1}^2 x_j\sum_{\lambda} a_\lambda
+                (e^{-\lambda_j}-1)_+\le2(x_1+x_2),
+\]
+using $G$ at the unit vertices. Consequently both clipped values
+are within $18t$ of $T$.
+
+Let $A$ be the coefficient mass whose clipped rates pass both
+cuts $\lambda_j\le U B^{i_j+1/2}$. Since $G(0)\le2$,
+\[
+ H(x^+)-2e^{-B^{1/4}}\le A\le H(x^-)+4B^{-1/4}.
+\]
+Hence $|A-T|\le20t$. Map each coordinate to its first passing rank,
+discarding pairs with a zero rank or a coordinate that never passes.
+The retained cumulative mass is a four-corner difference of the
+cut masses, subtracting the strips at rank zero. Doubling it gives
+error at most $160t$ against every original cumulative mass. Mapping
+the ranks back to the original coordinates tests all anchored rectangles.
+
+For original sites the discarded strips and overflow remove every
+extraneous pair. Moving $B^i$ down by at most one leaves its first
+passing rank unchanged. Thus only original pairs survive. The doubled
+mass differs from one by at most $160t$. Normalizing increases the
+error to at most $320t/(1-160t)<400t$ for small $t$. The two bounds
+now follow from the quoted lemma.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:testing}]
+Use the one-index experiment of Proposition~\ref{prop:hiding}
+with this $\nu$ and $M$. The singleton choice gives the two sites
+zero and $(U,U)$, both disclosed. The perturbation costs at most
+$(t/100)/(2/5)<t$ in log error. The other choice satisfies
+Lemma~\ref{lem:cloud}. A successful test therefore identifies the
+choice even without the extra information given to the decoder.
+\end{proof}\proves{thm:testing}

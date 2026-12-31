@@ -1,0 +1,8 @@
+{
+  "context": "How would you place a second batch of measurements after seeing the first? Try the two laws in the figure. They put mass at the same five points and give the same transform values on both axes. Move inside the triangle and the readings separate. The axis data still have a use. They tell us where the surface can change rapidly, so we can concentrate the last batch there.",
+  "results": [
+    ["thm:recovery", "The cost of recovering the whole transform at fixed small log error, even with exact derivatives of fixed order."],
+    ["thm:testing", "For a fixed number of batches in the plane, testing a two-site fit against simultaneous lower bounds for free and original rates costs less than recovery."]
+  ],
+  "matters": ["The gain from waiting for earlier answers depends on whether the last batch needs to resolve combinations of scales."]
+}

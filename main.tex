@@ -1,0 +1,61 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{etoolbox}
+\AtBeginEnvironment{thebibliography}{\small}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\evidence}[1]{\ignorespaces}
+\input{reader-annotations}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfsubject={Adaptive approximation of Laplace transforms},
+ pdfkeywords={information-based complexity, round complexity, Gibbs families, exponential sums}}
+\title{The Price of Adaptivity in Recovering Multivariate Laplace Transforms}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many point evaluations determine a Laplace transform to fixed
+relative accuracy if we can redesign the experiment only between
+batches? We consider finite probability laws on $[0,R]^d$ whose
+transforms stay above $2/5$ on the unit simplex. In the plane one
+batch costs order $(\log R)^2$ evaluations, two cost
+$(\log R)^{2/3}$, and full adaptivity costs $\log\log R$.
+We give matching bounds for every number of batches in fixed
+dimension. Early batches locate drops along each axis, leaving the last
+batch to resolve combinations of the remaining locations.
+This cost persists for randomized algorithms given the support
+and exact derivatives of any fixed order. The upper bound needs
+only rounded values. For a planar promise test separating two-site
+fits from high approximation costs, measurements on the axes suffice.
+\end{abstract}
+\input{introduction}
+\input{recovery}
+\input{filters}
+\input{lower}
+\input{testing}
+\input{conclusion}
+\input{disclosure}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

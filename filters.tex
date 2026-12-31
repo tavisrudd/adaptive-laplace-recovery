@@ -1,0 +1,283 @@
+\section{Matching exact replies on one axis}\label{sec:filters}
+\ReaderFocus{lem:interpolation}
+
+Divide the possible scales into blocks and each block into finer
+windows. We want to hide the block from the early batches and the
+choice of core from the complete list of measurements. In both steps we move
+a small amount of mass to match exact replies. The first construction
+below serves the windows. It needs a fixed family of corrections with
+individual bounds. The second serves whole blocks, where a single
+bound on the total variation suffices.
+
+Each construction treats small and large arguments separately.
+At small arguments we interpolate using much larger rates. At large
+arguments we shift rates a short distance backwards.
+
+For a finitely supported signed measure $\nu$ on the line write
+$\widehat\nu(x)=\sum_\xi \nu(\{\xi\})e^{-\xi x}$ and
+$\|\nu\|=\sum_\xi|\nu(\{\xi\})|$. We say that $\nu$ annihilates a
+list if $\widehat\nu$ vanishes at each entry to at least its multiplicity.
+Thus $k+1$ copies of an argument impose equality through derivative
+order $k$ when $\nu$ is a difference. In both constructions we correct
+$F=\delta_\xi-\delta_\zeta$ by adding a measure of mass zero.
+
+\subsection{Interpolation at square nodes}
+
+The small arguments may be arbitrarily close together. We need a
+bound on the interpolation weights independent of their separation.
+We derive the determinant recursion in
+\cite[(3.3)]{Shatashvili92} directly. For distinct parameters,
+iteration and division by the volume give the interlacing-array form of the
+Harish-Chandra--Itzykson--Zuber integral
+\cite[Theorems 1.1 and 2.3]{HCIZ}.
+
+\begin{lemma}[Real interpolation]\label{lem:interpolation}
+Let $-X\le y_1\le\cdots\le y_N\le0$, where $N\ge1$ and $N^2X\le1$.
+For each distinct $y$ of multiplicity $m_y$ take the functions
+$z^h e^{yz}$, $0\le h<m_y$. On their span there are unique weights
+$w_i(u)$ such that
+\[
+ f(u)=\sum_{i=1}^N w_i(u) f(i^2).
+\]
+For real $|u|\le1/2$ each weight and its first three derivatives
+are bounded by an absolute constant.
+\end{lemma}\ReaderCites{Shatashvili92,HCIZ}
+
+\begin{proof}
+For distinct $y_j$ and distinct real $z_i$ put
+\[
+ V(z)=\prod_{i<h}(z_h-z_i),\qquad
+ D_N(z;y)=\frac{\det(e^{z_i y_j})_{i,j=1}^N}{V(z)}.
+\]
+The quotient is a positive integral. To see this, factor $e^{z_1y_j}$
+out of column $j$ and subtract each preceding column, working from
+right to left. Expand along the first row. In row $i>1$ the differences
+are integrals of $(z_i-z_1)e^{(z_i-z_1)t_j}$ from $y_j$ to $y_{j+1}$.
+Cancelling the row factors against $V(z)$ gives
+\[
+ D_N(z;y)=
+ \int_{y_j\le t_j\le y_{j+1}}
+ e^{z_1(\sum_j y_j-\sum_j t_j)}
+ D_{N-1}((z_2,\ldots,z_N);t)\,\dd t .
+\]
+Here the box has $N-1$ coordinates. The difference of sums lies in
+$[y_1,y_N]$. Iterating down to $D_1=e^{z_1y_1}$ gives an integral
+of $\exp(\sum_i\theta_i z_i)$ with $-X\le\theta_i\le0$ over a region
+independent of $z$.
+
+The volume of this region is $V(y)/\prod_{h=0}^{N-1}h!$.
+Indeed, send $z$ to zero along a ray with distinct coordinates.
+In the exponential series the first nonzero determinant term uses
+the powers $0,\ldots,N-1$ and equals $V(z)V(y)/\prod_{h=0}^{N-1}h!$.
+Thus $D_N/V(y)$ is bounded below by
+$e^{-X\sum_i |z_i|}/\prod_{h=0}^{N-1}h!$.
+This bound proves invertibility also for repeated parameters.
+Within each group tending to a common $y$, replace column $h+1$
+of the group by the divided difference on its first $h+1$ parameters,
+working from right to left. This divides the determinant by the
+corresponding factors of $V(y)$.
+The columns tend to $(z_i^h e^{z_i y}/h!)_i$ and all remaining
+factors of $V(y)$ tend to positive constants.
+
+Now set $z_i=i^2$. Replacing row $i$ by evaluation at $u$ gives
+$w_i(u)$ as the determinant ratio. The ratio from $D_N$ is the
+average of $e^{\theta_i(u-i^2)}$ under the normalized integrand at
+$z$. Its derivative of order $h$ is bounded in absolute value by
+$X^h e^{X(N^2+1)}$ for $0\le h\le3$. These bounds pass to repeated
+parameters by the same column operations, which commute with
+differentiation in $u$.
+
+The ratio from $V$ is the polynomial
+$\prod_{j\ne i}(u-j^2)/(i^2-j^2)$. Factoring the differences of
+squares bounds its modulus by
+\[
+ \frac{2(N!)^2}{(N-i)!(N+i)!}
+ \prod_{j=1}^{N}\left(1+\frac{1}{2j^2}\right).
+\]
+The factorial ratio including the factor two is at most two.
+For derivative order $h$ multiply this bound by at most
+$(\sum_{j\ge1}(j^2-1/2)^{-1})^h$, summing over the ordered choices
+of differentiated factors. The product rule finishes the proof.
+\end{proof}
+
+\subsection{A fixed family for one window}
+
+We need to choose the available perturbations before seeing any
+queries. A bound on total variation alone would allow a different
+exceptional set of coefficients for every list. Instead we bound
+each coefficient separately, with a small sum of square roots.
+Later we shall use one square root to keep a weight positive and
+the other to bound a translation.
+
+\begin{lemma}[Local corrections]\label{lem:local-filter}
+Fix positive integers $A,C$ and put $F=\delta_\xi-\delta_\zeta$
+for integer rates $1\le\xi,\zeta\le C$.
+For an integer $J\ge0$ and sufficiently large integer $\ell$ put
+\[
+ H_j=2^{\ell 2^j},\qquad n_j=A2^{2dj},\qquad 0\le j\le J.
+\]
+At each $j$ allow a slow list in $[0,H_j^{-2}]$ and a fast list
+in $[H_j^2,\infty)$, each of length at most $n_j$ counting
+multiplicities. Every slow list must contain zero. Its required
+copy counts towards the length bound.
+
+There are finitely many signed measures $v_i$ with $\|v_i\|\le1$
+and bounds $u_i>0$, all independent of the lists, such that
+\[
+ F+\sum_i c_i v_i \quad\text{annihilates all the lists},\qquad
+ |c_i|\le u_i,\qquad \sum_i\sqrt{u_i}\le\gamma(\ell),
+\]
+where the coefficients are Borel functions of the lists and
+$\gamma(\ell)\to0$ uniformly in $J$. The correction has mass zero.
+Its available sites are $\xi,\zeta$ and integers at least $H_0/8$,
+each shifted backwards by a multiple of $1/H_J$ in $[0,1/2)$.
+All sites are at most $\exp(O_{A,C,d}(\ell 2^J))$.
+\end{lemma}\uses{lem:interpolation}
+
+\begin{proof}
+\emph{One slow list.}
+Write $H=H_j$ and let $N\le n_j$ be its length. We construct a
+signed measure of mass one whose transform agrees with the
+constant one to the requested orders. For a multiple $u$ of $1/H$
+in $(1/8,1/4)$ put mass $w_i(-u)$ at $H(i^2+u)$, using
+Lemma~\ref{lem:interpolation} with the parameters $-Hx$ for the
+listed $x$. Indeed $N^2/H\le1$ for all $j$ once $\ell$ is large.
+At a node of multiplicity $m$, interpolation applied to
+\[
+ z\longmapsto (-H(z+u))^h e^{-Hx(z+u)},\qquad 0\le h<m,
+\]
+gives exactly the desired derivatives by evaluation at $-u$.
+
+Average these measures with weights proportional to a fixed smooth
+nonnegative function supported inside $(1/8,1/4)$ with positive
+integral. Its sum on the grid is comparable to $H$. The averaged
+measure $\sigma$ is supported on integers, with
+\[
+ \sigma(\{a\})=H^{-1}g(a/H).
+\]
+On each translated interval $i^2+(1/8,1/4)$ the function $g$ is
+the averaging function times $w_i(-u)$ at $u=z-i^2$, scaled by
+$H$ divided by the grid sum. Extend by zero elsewhere. The intervals
+are disjoint, so $\|g\|_{C^3}$ is bounded absolutely.
+
+\emph{Successive slow lists.}
+Start with $\nu=F$. For each $j$ in increasing order replace $\nu$
+by $\nu-\nu*\sigma$, using convolution on the rate axis.
+The transform acquires the factor $1-\widehat\sigma$, preserving
+all earlier zeros. The mass stays zero. Before this step put
+$M=\sum_b b|\nu(\{b\})|$. Since the masses sum to zero, the
+increment at integer $a$ is $H^{-1}f(a/H)$ with
+\[
+ f(z)=-\sum_b\nu(\{b\})\bigl(g(z-b/H)-g(z)\bigr),\qquad
+ \|f\|_{C^2}=O(M/H).
+\]
+All preceding sites are at most $H$. Indeed at $j=0$ this holds
+by choice of $\ell$, and the largest new site is at most
+$H(n_j^2+2)\le H^2=H_{j+1}$ by increasing $\ell$ uniformly.
+Thus $f$ is supported in $[0,n_j^2+2]$ and the increment has
+variation $O((n_j+2)^2 M/H)$. The first absolute moment grows
+by at most a factor $O((n_j+2)^4)$, so before step $j$ we may
+bound $M$ by a fixed $M_j=\exp(O_{A,C,d}((j+1)^2))$.
+
+\emph{Fixed directions.}
+Giving each lattice site its own coefficient would lose the gain
+from averaging. Interpolate $f$ linearly on the integer knots of
+$[0,n_j^2+2]$, then refine by successive bisections down to spacing
+$1/H$. At level $h\ge1$ add a triangular function at each new knot,
+of height one there and zero at the two adjacent old knots and
+outside them. Its coefficient is the error at the midpoint, at most
+$O((M_j/H)2^{-2h})$ by the second derivative bound. The same estimate
+holds at level zero for the ordinary linear basis by the value bound.
+
+At level $h$ there are $O((n_j+2)^2 2^h)$ such functions. Sampling
+each at $a/H$ and dividing by $H$ gives a measure of variation
+$O(2^{-h})$. Restrict to $a\ge H_0/8$, since the actual increment
+vanishes below this cutoff, then normalize each nonzero measure
+to variation one. The resulting coefficient bounds have square
+roots summing to at most
+\[
+ O\left((n_j+2)^2\sqrt{M_j/H_j}\sum_{h\ge0}2^{-h/2}\right).
+\]
+This representation is exact at every lattice site. Summing over
+$j$ gives a bound tending to zero with $\ell$, since the summands
+are bounded by $\exp(O_{A,C,d}((j+1)^2)-(\log 2)\ell 2^j/2)$.
+
+\emph{Fast lists.}
+Let $S_{-\tau}$ shift rates backwards by $\tau$. For each fast
+entry $x$ at level $j$, including repeats, apply
+$I-e^{-\tau x}S_{-\tau}$ with $\tau=1/H_j$. This multiplies the
+transform at $z$ by $1-e^{\tau(z-x)}$. The total shift is at most
+$\sum_j n_j/H_j<1/2$. Reserve $n_j$ places for these factors at
+each level and use the identity in empty places. In the expansion
+each nonempty subset of places gives a fixed shift, and the sum
+of square roots of the coefficient bounds for these subsets is at most
+\[
+ \prod_{j=0}^J(1+e^{-H_j/2})^{n_j}-1=o_{\ell\to\infty}(1)
+\]
+uniformly in $J$, by summing $n_j e^{-H_j/2}$.
+Apply the expansion to every slow direction and to $F$, keeping
+the unshifted $F$ separate and using $F/2$ for its shifted copies.
+This gives the asserted bound and sites, since each $H_j$ divides
+$H_J$. The zero at the origin gives the mass assertion.
+Sorting the entries and using the interpolation systems on each
+multiplicity pattern makes all choices Borel. The directions and
+bounds therefore work unchanged for every prefix of the lists.
+\end{proof}
+
+\subsection{Comparing rates across blocks}
+
+For the earlier batches we can use the same interpolation weights
+without averaging. We shall have a separate perturbation at each
+available site, so we need few sites and a small total variation.
+Let $q\ge1$ be an integer bound on the number of queries.
+
+\begin{lemma}[Block corrections]\label{lem:block-filter}
+Let $1\le a\le b$ be integers. Put $D=e^{BL}$ and
+$n=(q+1)(k+1)$, with $L,B>0$. Take $p>c>0$ such that
+\[
+ e^{(c-p)L}\le1/2,\qquad n^2 e^{(p-B/3)L}\le1.
+\]
+Put $F=\delta_\xi-\delta_\zeta$ for $\xi,\zeta\in[D^a/2,D^b e^{cL}]$.
+At each of at most
+$q$ arguments $x\ge0$ assume either $D^b x\le D^{-1/3}$
+or $D^a x\ge D^{1/3}$. There is a correction of mass zero
+such that its sum with $F$ annihilates these arguments with
+multiplicity $k+1$ each.
+The correction is Borel in the rates and arguments and has variation
+\[
+ O\left(n e^{(c-p)L}+n\exp\left(-D^{1/3}/(8n)\right)\right).
+\]
+Its sites are obtained from $\xi,\zeta$ and $D^b e^{pL}i^2$,
+$1\le i\le n$, by shifting backwards by $jD^a/(8n)$,
+$0\le j\le n$. In particular all rates are at least $3D^a/8$.
+\end{lemma}\uses{lem:interpolation}
+
+\begin{proof}
+Set $T=D^b e^{pL}$. Include the origin among the small arguments
+and take $k+1$ copies of each, giving $N\le n$ entries. The parameters
+$-Tx$ lie in $[-X,0]$ with $X=e^{(p-B/3)L}$. Both $\xi/T$
+and $\zeta/T$ lie in $[0,e^{(c-p)L}]$. Thus by
+Lemma~\ref{lem:interpolation} the measure
+\[
+ \nu=F-\sum_{i=1}^N
+ \bigl(w_i(\xi/T)-w_i(\zeta/T)\bigr)\delta_{Ti^2}
+\]
+annihilates the small list, by interpolation of
+$(-Tz)^h e^{-Txz}$ for the required orders $h$.
+The derivative bound gives $\|\nu-F\|=O(n e^{(c-p)L})$.
+
+For each of the $k+1$ copies of each large argument apply
+$I-e^{-\tau x}S_{-\tau}$ with $\tau=D^a/(8n)$, shifting rates
+backwards to supply the factor $1-e^{\tau(z-x)}$ at $z$.
+The product preserves the small zeros,
+including the origin. Its nonidentity terms have combined absolute
+coefficients at most
+\[
+ \left(1+e^{-D^{1/3}/(8n)}\right)^n-1
+ =O\left(n e^{-D^{1/3}/(8n)}\right),
+\]
+since $D^{1/3}\ge n^2$ and $n e^{-n/8}$ is bounded.
+Multiplying by $\|\nu\|\le2+\|\nu-F\|$ gives the claimed estimate
+for the total change from $F$. These finite operations are Borel
+on each multiplicity pattern.
+\end{proof}

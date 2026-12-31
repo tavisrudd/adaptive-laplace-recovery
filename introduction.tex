@@ -1,0 +1,138 @@
+\section{Where should the next measurements go?}\label{sec:intro}\ReaderFocus{thm:recovery}
+
+Suppose we can measure a partition function at a thousand settings
+at once. We can spend all the measurements on a grid, or save some
+until we know where the function changes. How much can we save by
+waiting for the first answers?
+
+For a probability law on energy vectors, the normalized partition
+function is the Laplace transform
+\[
+ Z(x)=\int e^{-\lambda\cdot x}\,d\mu(\lambda).
+\]
+Along an axis we see only one coordinate of the law. For example,
+put half the mass at the origin and distribute the rest on
+$\{1,2\}^2$ as in Figure~\ref{fig:axes}. The two laws give exactly
+the same curve on each axis. At $(x,y)$ the first transform exceeds
+the second by
+\begin{equation}\label{eq:interaction}
+ \frac18(e^{-x}-e^{-2x})(e^{-y}-e^{-2y}).
+\end{equation}
+A single interior measurement distinguishes this pair. The harder
+question is where to put that measurement when the two coordinates
+can change on very different scales.
+
+\ReaderFigure{Two arrays of weights in sixteenths. Diagonal entries three and off-diagonal entries one exchange places. Every row and column still sums to four.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.72cm]
+\foreach \shiftx/\diag/\off in {0/3/1,5/1/3}{
+\begin{scope}[xshift=\shiftx cm]
+\draw[black!60] (0,0) rectangle (2,2);
+\draw[black!40] (1,0)--(1,2) (0,1)--(2,1);
+\foreach \i/\j/\v in {.5/.5/\diag,1.5/1.5/\diag,.5/1.5/\off,1.5/.5/\off}{
+\ifnum\v=3\fill[black!20] (\i,\j) circle[radius=8pt];\fi
+\node at (\i,\j) {\v};}
+\foreach \i in {.5,1.5}{
+\draw[->,thin] (\i,-.05)--(\i,-.46);
+\draw[->,thin] (2.04,\i)--(2.38,\i);
+\node at (\i,-.8){4};
+\node at (2.65,\i){4};}
+\end{scope}}
+\end{tikzpicture}
+\caption{The moving masses in sixteenths. The two coordinates
+increase to the right and upwards. Reading the margins loses the
+pairing. The common mass at zero is omitted.}\label{fig:axes}
+\end{figure}
+
+\begin{definition}[Observation model]\label{def:model}
+Let $d\ge1$ be an integer. A finite nonempty set of sites in $[0,R]^d$
+is given. The unknown probability $\mu$ on these sites satisfies
+\[
+ Z(x)\ge 2/5\qquad(x\in\Delta),\qquad
+ \Delta=\{x\in[0,\infty)^d:\textstyle\sum_{i=1}^d x_i\le1\}.
+\]
+A query at $x\in\Delta$ returns the value of $Z$. For the lower bounds
+we also allow all partial derivatives through a fixed total order
+$k\ge0$ at that point for the same price.
+
+A procedure takes at most $r\ge1$ batches. It chooses the size and
+locations of each batch before seeing any replies from that batch.
+All choices, including the output, are Borel functions of the data
+so far and private randomness. Count every point queried. Take the
+worst case over all finite site sets and probabilities as above.
+\end{definition}
+
+\begin{theorem}[Recovery in rounds]\label{thm:recovery}
+\uses{def:model}
+Fix $d,k$ and a sufficiently small $t>0$ depending on $d$.
+To return a positive continuous function $\widehat Z$ with
+\[
+ \|\log\widehat Z-\log Z\|_{\infty,\Delta}\le t
+\]
+with probability at least $2/3$ on each input, the optimal worst-case
+expected number of queries is
+\begin{equation}\label{eq:rate}
+ \Theta_{d,t,k}\!\left(s W^{1/(s-1+1/d)}\right),
+ \qquad W=\log R,\qquad s=\min\{r,\lceil\log W\rceil\}.
+\end{equation}
+The constants and the threshold for $R$ are uniform in $r$.
+The lower bound allows exact derivatives as in Definition~\ref{def:model}.
+A deterministic procedure attains the upper bound on every run
+using only values with absolute errors at most $t/(200d)$.
+\end{theorem}
+\uses{prop:upper,prop:hiding}
+\ReaderInteractive{pairing}
+
+Use natural logarithms and the uniform metric on continuous outputs.
+Exact jets of $\log Z$ would convey the same information by the
+chain rule. Neither the number of bits in a location nor the arithmetic
+cost of fitting a law is charged.
+
+Here is the source of the exponent. There are order $W$ candidate
+scales on each axis. A batch of order $b$ measurements can narrow each
+search by a factor $b$. After $s-1$ such batches we can afford to
+inspect every remaining combination in the last batch if
+\[
+                 (W/b^{s-1})^d\le b.
+\]
+In the plane a second batch reduces the power of $W$ from two to
+two thirds. Once we can make $\lceil\log W\rceil$ batches, bounded
+work per batch suffices. Theorem~\ref{thm:testing} gives a different
+power for a decision problem where combinations can be avoided.
+
+Why should exact values obey this search calculation? The tails of
+exponentials never vanish. Indeed, a generic point separates any
+finite list of distinct transforms, since each pair agrees only on
+a set with empty interior. In the lower bound we vary small positive
+weights continuously. We can then move some of that mass to make
+earlier observations agree \emph{exactly}, while leaving most of the
+possible locations for the interaction in~\eqref{eq:interaction}.
+
+\subsection{Related work}\label{sec:prior}
+Gaillard, Gerchinovitz and de Montbrun
+\cite[Theorems 1 and 2]{Gaillard23} study how the cost of adaptive
+$L^p$ approximation depends on the particular monotone function.
+Here monotonicity of the marginals controls uniform error on the
+whole simplex. The scalar search cost is familiar. Br\^anzei,
+Paparas and Recker \cite[Theorem 3]{Branzei23} obtain the
+$r n^{1/r}$ scale for ordered search among $n$ possibilities at
+constant success probability in the range $1\le r\le\log n$.
+The extra cost here comes from the final joint measurement.
+
+The lower bound concerns adaptive linear observations of a measure.
+For conditional laws under adaptive information see Wasilkowski
+\cite[Theorem 3.1]{Wasilkowski84}. Price and Woodruff
+\cite[Lemmas 4.4 and 4.5]{Price12} shift a Gaussian perturbation to
+absorb rounding errors in adaptive sparse recovery. Our translations
+must preserve a probability law on given sites and cancel entire
+lists of exact derivatives.
+
+Several nearby questions give the experimenter different information.
+Koyama \cite[Theorem 2.14]{Koyama23} analyzes exponential sums
+constructed by quadrature from a given measure. Kim, Koehler, Moitra, Mossel
+and Ramnarayan \cite[Theorems 2.1 and 2.2]{Kim18} study exponential
+mixtures from population history samples. Bhowmik, Chatterjee and
+Putinar \cite[Theorem 5.5]{Bhowmik26} characterize finite support by
+a rank condition. Our measure is already known to have finite support.
+We ask how much of its transform we have to observe to predict the rest.

@@ -1,0 +1,368 @@
+\ReaderSymbol{sec:intro}{d}{Dimension}{Positive integer}{Number of coordinates of each rate vector.}{}{def:model}
+\ReaderSymbol{sec:intro}{R}{Rate bound}{Positive real}{Upper bound for each rate coordinate.}{}{def:model}
+\ReaderSymbol{sec:intro}{\mu}{Input law}{Finite probability}{Unknown distribution on the disclosed sites.}{}{def:model}
+\ReaderSymbol{sec:intro}{\lambda}{Rate}{Vector}{Site in the rate box, integrated against the input law.}{}{def:model}
+\ReaderSymbol{sec:intro}{x}{Argument}{Vector or scalar}{A point of the simplex, or its first coordinate in the planar example.}{}{def:model}
+\ReaderSymbol{sec:intro}{y}{Second coordinate}{Real}{Second argument in the planar example.}{}{eq:interaction}
+\ReaderSymbol{sec:intro}{Z}{Transform}{Positive function}{Mean of the decaying exponential at a given argument.}{}{def:model}
+\ReaderSymbol{sec:intro}{\Delta}{Unit simplex}{Domain}{Nonnegative vectors whose coordinates sum to at most one.}{}{def:model}
+\ReaderSymbol{sec:intro}{i}{Coordinate index}{Integer}{Index from one through the dimension.}{}{def:model}
+\ReaderSymbol{sec:intro}{k}{Jet order}{Nonnegative integer}{Maximum total order of partial derivatives returned at a point.}{}{def:model}
+\ReaderSymbol{sec:intro}{r}{Round budget}{Positive integer}{Maximum number of successive batches of queries.}{}{def:model}
+\ReaderSymbol{sec:intro}{t}{Tolerance}{Positive real}{Fixed small bound on uniform log error for recovery.}{}{thm:recovery}
+\ReaderSymbol{sec:intro}{\widehat Z}{Estimate}{Positive continuous function}{Proposed approximation on the simplex.}{}{thm:recovery}
+\ReaderSymbol{sec:intro}{W}{Logarithmic range}{Real}{Natural logarithm of the rate bound.}{}{thm:recovery}
+\ReaderSymbol{sec:intro}{s}{Effective rounds}{Integer}{Round budget capped at the ceiling of the logarithm of the logarithmic range.}{}{thm:recovery}
+\ReaderSymbol{sec:intro}{b}{Subdivision limit}{Integer at least two}{Each early round cuts a bracket into at most $b$ pieces. The testing upper bound takes $b=\lceil W^{1/s}\rceil$.}{}{thm:recovery}
+\ReaderSymbol{sec:intro}{n}{Search size}{Positive integer}{Number of candidate locations in the ordered search comparison.}{}{sec:prior}
+\ReaderSymbol{sec:intro}{p}{Norm exponent}{Real}{Exponent in the comparison with monotone approximation.}{}{sec:prior}
+\ReaderUse{sec:recover}{sec:intro}{d}
+\ReaderUse{sec:recover}{sec:intro}{Z}
+\ReaderUse{sec:recover}{sec:intro}{t}
+\ReaderUse{sec:recover}{sec:intro}{s}
+\ReaderUse{sec:recover}{sec:intro}{W}
+\ReaderUse{sec:recover}{sec:intro}{b}
+\ReaderUse{sec:recover}{sec:intro}{R}
+\ReaderUse{sec:recover}{sec:intro}{\Delta}
+\ReaderUse{sec:recover}{sec:intro}{i}
+\ReaderUse{sec:recover}{sec:intro}{\widehat Z}
+\ReaderSymbol{sec:recover}{F_i}{Axis restriction}{Function}{Transform on the indicated coordinate axis.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{e_i}{Coordinate vector}{Vector}{Unit vector in the indicated direction.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{u}{Axis argument}{Real}{Coordinate between zero and one.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{v}{Later argument}{Real}{Axis coordinate at least as large as the earlier argument.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{\eta}{Reply tolerance}{Positive real}{Absolute error allowed at each queried value.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{h}{Drop increment}{Positive real}{Five times the reply tolerance.}{}{lem:brackets}
+\ReaderSymbol{sec:recover}{j}{Level index}{Positive integer}{Multiple of the drop increment used as a threshold.}{}{lem:brackets}
+\ReaderUse{sec:testing}{sec:intro}{d}
+\ReaderUse{sec:testing}{sec:intro}{t}
+\ReaderUse{sec:testing}{sec:intro}{s}
+\ReaderUse{sec:testing}{sec:intro}{W}
+\ReaderUse{sec:testing}{sec:intro}{Z}
+\ReaderSymbol{def:promise}{x}{Planar argument}{Vector}{The query point at which the positive sum is evaluated.}{}{def:promise}
+\ReaderSymbol{proof-lem:cloud}{x}{Planar argument}{Vector or scalar}
+  {The first upper endpoint in the rectangle $[0,x]\times[0,y]$. In the clipping estimate it denotes the entire query point.}{}{lem:cloud}
+\ReaderSymbol{proof-lem:witness}{x}{Axis argument}{Real}
+  {A single coordinate in a marked piece, where the expansion is about its midpoint.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{\lambda}{Rate vector}{Real pair}
+  {A site of the input law or a rate in a positive sum. The free sum allows negative coordinates.}{}{def:promise}
+\ReaderUse{sec:testing}{sec:recover}{h}
+\ReaderUse{sec:testing}{sec:recover}{\eta}
+\ReaderUse{sec:end}{sec:intro}{R}
+\ReaderSymbol{def:promise}{a}{Coefficient}{Positive real}{Weight of one exponential term.}{}{def:promise}
+\ReaderSymbol{sec:testing}{c}{Promise constant}{Positive real}{Fixed small absolute constant in both term thresholds.}{}{def:promise}
+\ReaderSymbol{sec:testing}{F}{True marginal}{Function}{Transform of one coordinate of the unknown law.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{G}{Comparison sum}{Function}{Axis fit in the witness proof and candidate positive sum in the stability proof.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{H}{Auxiliary transform}{Function}{Moment-matched transform in the witness proof and clipped sum in the stability proof.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{\delta}{Marking tolerance}{Positive real}{One eighth of the log tolerance.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{v}{Scalar rate}{Nonnegative real}{One coordinate of a rate vector in an axis transform.}{}{lem:witness}
+\ReaderSymbol{proof-lem:witness}{b}{Right endpoint}{Positive real}{Upper endpoint of a marked piece after subdivision.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{u}{Midpoint}{Positive real}{Centre of a marked piece for the exponential expansion.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{J}{Truncation order}{Positive integer}{Number of Taylor terms on a marked piece.}{}{lem:witness}
+\ReaderSymbol{proof-lem:witness}{j}{Series index}{Nonnegative integer}{Degree in the exponential expansion about the midpoint, including the tail terms.}{}{lem:witness}
+\ReaderSymbol{proof-lem:cloud}{j}{Axis index}{Integer}{Selects the first or second coordinate of a planar cut.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{\epsilon}{Expansion error}{Positive real}{Uniform error allowed in one Taylor approximation.}{}{lem:witness}
+\ReaderSymbol{sec:testing}{M}{Overflow threshold}{Integer}{Upper bound on the undilated rates in the planar example.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{\nu}{Planar law}{Finite probability}{Probability obtained by replacing coordinate ranks by powers of the base.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{U}{Dilation}{Real at least two}{Common multiplier on the two coordinates of a site.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{N}{Largest rank}{Positive integer}{Largest ordinal coordinate rank on either axis.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{B}{Base}{Positive integer}{Separates consecutive ranks on a geometric scale.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{i}{Rank}{Integer}{Ordinal coordinate index, with zero for the empty prefix.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{T}{Target value}{Real}{One half plus half the cumulative probability through the two ranks.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{A}{Cut mass}{Nonnegative real}{Sum of coefficients passing both rate thresholds after clipping.}{}{lem:cloud}
+% sec:filters
+\ReaderUse{sec:filters}{sec:intro}{d}
+\ReaderUse{sec:filters}{sec:intro}{k}
+\ReaderSymbol{sec:filters}{\nu}{Signed measure}{Finite real weights}
+  {A finitely supported measure on the rate axis. Convolution adds the rates and multiplies the transforms.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{\widehat\nu}{Scalar transform}{Function}
+  {The sum of $\nu(\{\xi\})e^{-\xi x}$ over the rates $\xi$.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{\|\nu\|}{Variation}{Norm}
+  {The sum of the absolute values of all site weights. There is no factor of one half.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{x}{Query coordinate}{Nonnegative real number}
+  {A scalar argument, in the units of the current comparison.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{\delta_\xi}{Point mass}{Probability measure}
+  {Unit mass at the rate given by the subscript.}{}{sec:filters}
+\ReaderAlias{sec:filters}{\delta_\xi}{\delta_\zeta,\delta_{Ti^2}}
+\ReaderSymbol{sec:filters}{\xi}{First rate}{Scalar}
+  {The summation variable for the transform or the first rate in the difference $F$.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{\zeta}{Second rate}{Scalar}
+  {The rate with coefficient $-1$ in the difference $F$.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{F}{Rate difference}{Signed measure}
+  {The difference $\delta_\xi-\delta_\zeta$ to be corrected. Its mass is zero.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{N}{Interpolation size}{Positive integer}
+  {The total multiplicity of the parameters, also the number of square nodes.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{X}{Parameter bound}{Nonnegative real number}
+  {The exponential parameters lie between $-X$ and zero.}{The bound on the weights uses $N^2X\le1$.}{lem:interpolation}
+\ReaderSymbol{sec:filters}{y}{Exponential parameter}{Real number or list}
+  {The ordered parameters $y_1,\ldots,y_N$ or a distinct value in the list.}{}{lem:interpolation}
+\ReaderAlias{sec:filters}{y}{y_1,y_j,y_{j+1},y_N}
+\ReaderSymbol{sec:filters}{m_y}{Multiplicity}{Positive integer}
+  {Number of copies of the parameter $y$.}{}{lem:interpolation}
+\ReaderAlias{sec:filters}{m_y}{m}
+\ReaderSymbol{sec:filters}{w_i}{Interpolation weight}{Real function}
+  {The coefficient of evaluation at $i^2$ in the formula for evaluation at $u$.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{u}{Evaluation point}{Real number}
+  {The interpolation estimate holds for $|u|\le1/2$. For a positive grid offset $u$ the slow filter evaluates at $-u$.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{z}{Argument}{Real number or list}
+  {A scalar function argument. In the determinant $z$ denotes the list of row arguments.}{}{lem:interpolation}
+\ReaderAlias{sec:filters}{z}{z_1,z_2,z_i,z_h,z_N}
+\ReaderSymbol{sec:filters}{f}{Interpolated function}{Real function}
+  {In the interpolation lemma an element of the indicated span. In the slow correction the rescaled increment approximated on refining grids.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{V}{Product of differences}{Polynomial}
+  {The product of the later entry minus the earlier entry over all ordered positions $i<h$.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{D_N}{Divided determinant}{Real function}
+  {The exponential determinant divided by $V(z)$ for distinct row arguments.}{}{lem:interpolation}
+\ReaderAlias{sec:filters}{D_N}{D_{N-1},D_1}
+\ReaderSymbol{sec:filters}{t_j}{Integration variable}{Real number}
+  {A coordinate between $y_j$ and $y_{j+1}$ in the integral recursion. The vector of these coordinates is $t$.}{}{lem:interpolation}
+\ReaderAlias{sec:filters}{t_j}{t}
+\ReaderSymbol{sec:filters}{\theta_i}{Rate in the integral}{Real number}
+  {A difference between sums on consecutive rows of the iterated integral, in $[-X,0]$.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{i}{Index}{Integer}
+  {A node or row number, or the index of a signed direction in the finite family.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{j}{Index}{Integer}
+  {A position in a product or list, a local group number, or the count of backward shifts across blocks.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{h}{Index or order}{Nonnegative integer}
+  {An index in a product, a power or derivative order, or the level of dyadic refinement.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{A}{Initial capacity}{Positive integer}
+  {Number of entries allowed on each side at level zero.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{C}{Starting rate bound}{Positive integer}
+  {Upper bound for the two initial integer rates of a local comparison. In the smoothness norms $C^2$ and $C^3$, the superscript counts derivatives.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{J}{Last group}{Nonnegative integer}
+  {The group indices range from zero through $J$.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{\ell}{Initial separation exponent}{Positive integer}
+  {Controls the first scale $H_0=2^\ell$. Increasing it makes the aggregate coefficient bound small.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{H_j}{Group scale}{Power of two}
+  {The value $2^{\ell 2^j}$ separates slow arguments at most $H_j^{-2}$ from fast arguments at least $H_j^2$.}{}{lem:local-filter}
+\ReaderAlias{sec:filters}{H_j}{H_0,H_J,H_{j+1}}
+\ReaderSymbol{sec:filters}{H}{Current scale}{Power of two}
+  {Abbreviation for $H_j$ in the construction for a single slow list.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{n_j}{Group capacity}{Positive integer}
+  {At most $A2^{2dj}$ entries are allowed in each of the two lists, counting multiplicities and the required zero in the slow list.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{v_i}{Fixed direction}{Signed measure}
+  {A member of the finite family for local corrections, of variation at most one.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{u_i}{Coefficient bound}{Positive real number}
+  {A bound on $|c_i|$ independent of the lists.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{c_i}{Correction coefficient}{Real number}
+  {The multiplier of $v_i$, chosen measurably from the lists.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{\gamma(\ell)}{Aggregate bound}{Nonnegative real number}
+  {An upper bound on the sum of $\sqrt{u_i}$ tending to zero as $\ell$ increases, uniformly in $J$.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{\sigma}{Slow filter}{Signed measure}
+  {Averaged measure on integers with mass one whose transform agrees with one to the required orders.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{g}{Averaged profile}{Smooth function}
+  {Its samples divided by $H$ give the weights of $\sigma$. Its derivatives through order three are uniformly bounded.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{M}{First absolute moment}{Nonnegative real number}
+  {Sum of the rate times the absolute site weight before a slow correction.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{M_j}{Moment bound}{Positive real number}
+  {A fixed upper bound on $M$ at group $j$, independent of the queried coordinates.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{\tau}{Backward step}{Positive real number}
+  {The shift size $1/H_j$ locally and $D^a/(8n)$ across blocks.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{S_{-\tau}}{Backward translation}{Linear operator}
+  {Moves each unit of mass from its rate to that rate minus $\tau$.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{I}{Identity}{Linear operator}
+  {Leaves a signed measure unchanged.}{}{lem:local-filter}
+\ReaderSymbol{sec:filters}{q}{Query budget}{Positive integer}
+  {An upper bound on the total number of query points.}{}{sec:filters}
+\ReaderSymbol{sec:lower}{[a,b]}{Block interval}{Consecutive indices}
+  {First through last blocks being compared, with $1\le a\le b$.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{a}{Site or first block}{Integer}
+  {A lattice site in the slow correction or the left endpoint of the block interval.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{b}{Site or last block}{Integer}
+  {An existing site in the slow correction or the right endpoint of the block interval.}{}{sec:filters}
+\ReaderSymbol{sec:filters}{D}{Block ratio}{Positive real number}
+  {Consecutive block scales have ratio $e^{BL}$.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{B}{Separation constant}{Positive real number}
+  {Constant in the exponent of the block ratio.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{L}{Block width parameter}{Positive real number}
+  {Determines both the range of rates in a block and its separation from the next block.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{c}{Rate exponent}{Positive real number}
+  {The upper bound for rates in block $b$ is $D^b e^{cL}$.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{p}{Interpolation exponent}{Positive real number}
+  {A constant greater than $c$ in the spacing of the square nodes across blocks.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{n}{Block capacity}{Positive integer}
+  {The bound $(q+1)(k+1)$ allows all query coordinates and the origin with multiplicities.}{}{lem:block-filter}
+\ReaderSymbol{sec:filters}{T}{Interpolation scale}{Positive real number}
+  {The interpolation sites for the block comparison are $Ti^2$ with $T=D^b e^{pL}$.}{}{lem:block-filter}
+% sec:lower
+\ReaderUse{sec:lower}{sec:intro}{d}
+\ReaderUse{sec:lower}{sec:intro}{k}
+\ReaderUse{sec:lower}{sec:intro}{r}
+\ReaderUse{sec:lower}{sec:intro}{s}
+\ReaderUse{sec:lower}{sec:intro}{t}
+\ReaderUse{sec:lower}{sec:intro}{W}
+\ReaderUse{sec:lower}{sec:intro}{R}
+\ReaderUse{sec:lower}{sec:intro}{Z}
+\ReaderUse{sec:lower}{sec:intro}{\Delta}
+\ReaderUse{sec:lower}{sec:filters}{q}
+\ReaderUse{sec:lower}{sec:filters}{J}
+\ReaderUse{sec:lower}{sec:filters}{\ell}
+\ReaderUse{sec:lower}{sec:filters}{H_j}
+\ReaderUse{sec:lower}{sec:filters}{A}
+\ReaderUse{sec:lower}{sec:filters}{n_j}
+\ReaderUse{sec:lower}{sec:filters}{D}
+\ReaderUse{sec:lower}{sec:filters}{B}
+\ReaderSymbol{sec:lower}{c}{Rate exponent}{Positive real number}
+  {Rates in block $b$ are at most $D^b e^{cL}$. A separate constant $c'$ bounds the background size by $P\le e^{c'L}$.}{}{lem:block-filter}
+\ReaderUse{sec:lower}{sec:filters}{p}
+\ReaderUse{sec:lower}{sec:filters}{n}
+\ReaderSymbol{sec:lower}{m}{Independent indices}{Positive integer}
+  {There are $d$ independent scale choices for parity and one shared choice for the planar pair.}{}{def:cores}
+\ReaderSymbol{sec:lower}{U}{Shared dilation}{Positive real number}
+  {Both coordinates of a planar rate pair are multiplied by $U$ in the one-index experiment.}{}{def:cores}
+\ReaderSymbol{sec:lower}{U_1}{Parity dilation}{Positive real number}
+  {The subscript identifies the coordinate multiplied by this factor in the parity experiment.}{}{def:cores}
+\ReaderAlias{sec:lower}{U_1}{U_d}
+\ReaderSymbol{sec:lower}{U_0}{Minimum dilation}{Fixed real number}
+  {A prescribed lower bound at least $d$, so the tuple of reciprocal factors lies in the simplex.}{}{def:cores}
+\ReaderSymbol{sec:lower}{M}{Planar rate bound}{Integer at least two}
+  {An upper bound for each coordinate of the planar law before dilation.}{}{def:cores}
+\ReaderSymbol{sec:lower}{\nu}{Planar law}{Probability}
+  {The alternative to the singleton in the one-index experiment, supported on positive integer pairs in $[1,M]^2$.}{}{def:cores}
+\ReaderSymbol{sec:lower}{z}{Perturbation parameter}{Real vector}
+  {The weights depend affinely on the vector $z$. Its scalar coordinates $z_i$ are independent and uniform on $[-1,1]$ in the original sampling law. The comparison enlarges these intervals.}{}{lem:transport}
+\ReaderAlias{sec:lower}{z}{z_i}
+\ReaderSymbol{sec:lower}{e_i}{Translation bound}{Nonnegative real number}
+  {An upper bound for the absolute displacement in coordinate $i$ valid for every good list.}{}{lem:transport}
+\ReaderSymbol{sec:lower}{a_i}{Box radius}{Positive real number}
+  {The original half-length of the parameter interval in coordinate $i$.}{}{lem:transport}
+\ReaderSymbol{sec:lower}{w_j}{Matching shift}{Real vector}
+  {The total translation matching the first $j$ replies. The initial shift is zero.}{}{lem:transport}
+\ReaderAlias{sec:lower}{w_j}{w_0,w_{j-1}}
+\ReaderSymbol{sec:lower}{h}{Padded batch count}{Positive integer}
+  {At most $\min(q,r)$ batches are nonempty. Empty batches at the end bring the total to $h=\min(q,r)$.}{}{sec:lower}
+\ReaderSymbol{sec:lower}{\Phi}{Branching bound}{Positive real number}
+  {An upper bound on the product of per-axis branching factors before the final batch.}{}{eq:blocks}
+\ReaderSymbol{sec:lower}{C_*}{Size constant}{Positive real number}
+  {Fixed sufficiently large to control the cost of early encounters and bad lists.}{}{eq:blocks}
+\ReaderSymbol{sec:lower}{G}{Blocks per index}{Positive integer}
+  {Each index independently chooses one of $G$ blocks uniformly.}{}{eq:blocks}
+\ReaderSymbol{sec:lower}{L}{Windows per block}{Positive integer}
+  {The number of possible fine scales within a chosen block, also the width parameter for the block corrections.}{}{eq:blocks}
+\ReaderSymbol{sec:lower}{T}{Window ratio}{Positive integer}
+  {Consecutive window scales in the same block differ by a factor $H_0^6$.}{}{sec:lower}
+\ReaderSymbol{sec:lower}{f}{Window index}{Integer from one to $L$}
+  {The uniform choice inside a block.}{}{sec:lower}
+\ReaderSymbol{sec:lower}{U(i,f)}{Selected dilation}{Positive real number}
+  {The scale $D^iT^f$ for block $i$ and window $f$ on the corresponding physical axis or axes.}{}{sec:lower}
+\ReaderSymbol{sec:lower}{N}{Local dimension}{Nonnegative integer}
+  {Number of signed directions retained for fixed block and window choices.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{\gamma}{Local error budget}{Positive real number}
+  {An upper bound on the sum of square roots of the local coefficient bounds, chosen small enough that $4\gamma\le t/200$.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{x}{Query argument}{Point or coordinate}
+  {A point of the simplex, or one of its nonnegative coordinates when comparing scalar rates.}{}{def:model}
+\ReaderSymbol{sec:lower}{y}{Scaled argument}{Nonnegative real number}
+  {A query coordinate multiplied by the selected dilation for its axis.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{\delta_1}{Point mass}{Probability}
+  {The subscript specifies the scalar rate carrying the entire mass.}{}{lem:windows}
+\ReaderAlias{sec:lower}{\delta_1}{\delta_2}
+\ReaderSymbol{sec:lower}{\delta_\xi}{First marginal atom}{Point mass}
+  {Unit mass at the first rate of a pair drawn from the planar law before dilation.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{\delta_\zeta}{Second marginal atom}{Point mass}
+  {Unit mass at the second rate of a pair drawn from the planar law before dilation.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{\delta_{(\xi,\zeta)}}{Planar atom}{Point mass}
+  {Unit mass at the rate pair drawn from the planar law before dilation.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{\delta_{(1,1)}}{Reference atom}{Point mass}
+  {Unit mass at the undilated singleton in the planar comparison.}{}{def:cores}
+\ReaderSymbol{sec:lower}{v_i}{Local direction}{Signed measure}
+  {A fixed signed measure of variation at most one from the expanded correction, after dilation.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{u_i}{Local coefficient bound}{Positive real number}
+  {An upper bound on $|c_i|$ fixed before the query list is chosen.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{c_i}{Local coefficient}{Real number}
+  {The multiplier of $v_i$ in the signed measure added to the first core to match the second.}{}{lem:windows}
+\ReaderSymbol{sec:lower}{P}{Background dimension}{Positive integer}
+  {Number of distinct nonzero sites in the common disclosed set.}{}{lem:blocks}
+\ReaderSymbol{sec:lower}{\alpha}{Background mass scale}{Positive real number}
+  {At each nonzero site add $\alpha(3+z_i)$ from zero, where $\alpha=t/(1000P)$.}{}{lem:blocks}
+\ReaderSymbol{sec:lower}{\eta}{Background shift bound}{Positive real number}
+  {The maximum allowed displacement in each background coordinate is $1/(100P(q+1))$.}{}{lem:blocks}
+\ReaderSymbol{sec:lower}{a}{First block}{Positive integer}
+  {Left endpoint of a contiguous block interval.}{}{lem:blocks}
+\ReaderSymbol{sec:lower}{b}{Last block}{Positive integer}
+  {Right endpoint of a contiguous block interval.}{}{lem:blocks}
+\ReaderSymbol{sec:lower}{b_j}{Batch size}{Nonnegative integer}
+  {Number of points chosen at batch $j$ from the previous replies and private randomness.}{}{lem:count}
+\ReaderAlias{sec:lower}{b_j}{b_i}
+\ReaderSymbol{sec:lower}{Q}{Block rectangle}{Product of integer intervals}
+  {The rectangle carries its ancestry and frozen status in the count.}{}{lem:count}
+\ReaderSymbol{sec:lower}{\rho}{Background radius}{Positive real number}
+  {The half-length of each interval in the comparison cube.}{}{lem:count}
+\ReaderSymbol{sec:lower}{\rho_j}{Comparison radius}{Positive real number}
+  {At level $j$ the radius is $1+(h-j)\eta$, leaving one enlargement at the last level.}{}{lem:count}
+\ReaderAlias{sec:lower}{\rho_j}{\rho_0,\rho_{j-1},\rho_{h-1}}
+\ReaderSymbol{sec:lower}{\E_{Q,\rho}}{Reference expectation}{Integral against a probability}
+  {Expectation under the fixed local law of rectangle $Q$ with uniform global background of radius $\rho$.}{}{lem:count}
+\ReaderSymbol{sec:lower}{S}{Counted axes}{Index subset}
+  {The subset of the $m$ index axes on which lengths are added over the partition.}{}{lem:count}
+\ReaderSymbol{sec:lower}{M_S(Q)}{Partial size}{Positive integer}
+  {Product of the numbers of indices in the intervals of $Q$ along axes in $S$, with empty product one.}{}{lem:count}
+\ReaderSymbol{sec:lower}{V_j}{Path product}{Positive integer}
+  {Product of $1+4b_i$ through step $j$ or the freezing step, whichever comes first.}{}{lem:count}
+\ReaderAlias{sec:lower}{V_j}{V_{h-1}}
+\ReaderSymbol{sec:lower}{\beta_j}{Rate exponent denominator}{Positive real number}
+  {For $j\ge1$ this is $j-1+1/m$.}{}{prop:hiding}
+\ReaderAlias{sec:lower}{\beta_j}{\beta_s,\beta_r}
+\ReaderSymbol{sec:lower}{i}{Index}{Integer}
+  {Indexes blocks, physical coordinates, parameter coordinates, batch factors or index axes as indicated.}{}{sec:lower}
+\ReaderSymbol{sec:lower}{j}{Index}{Integer}
+  {Indexes successive queries, distance groups, interpolation sites or batches as indicated.}{}{sec:lower}
+
+% Additional notation by passage
+\ReaderUse{paper-start}{sec:intro}{R}
+\ReaderUse{paper-start}{sec:intro}{d}
+\ReaderSymbol{sec:intro}{e}{Exponential base}{Positive constant}
+  {Base of the natural logarithm. Raising it to the negative inner product gives the contribution of a site before weighting.}{}{sec:intro}
+\ReaderSymbol{sec:intro}{x_i}{Argument coordinate}{Nonnegative real}
+  {The entry in position $i$ of the query point. The sum of all entries is at most one.}{}{def:model}
+\ReaderUse{sec:recover}{sec:intro}{x_i}
+\ReaderSymbol{sec:intro}{\Theta_{d,t,k}}{Order of growth}{Two-sided bound}
+  {The query cost lies between positive constant multiples of the displayed expression. The constants may depend on the subscripted parameters.}{}{thm:recovery}
+\ReaderSymbol{sec:recover}{O}{Order bound}{Upper bound}
+  {The magnitude is at most a constant times the expression in parentheses. Subscripts indicate the parameters on which the constant may depend.}{}{lem:brackets}
+\ReaderAlias{sec:recover}{O}{O_{d,t},O_d}
+\ReaderSymbol{proof-lem:witness}{a}{Left endpoint}{Positive real}
+  {Lower endpoint of a marked piece with upper endpoint $b$ at most twice as large.}{}{lem:witness}
+\ReaderSymbol{proof-lem:cloud}{a_\lambda}{Term weight}{Positive real}
+  {Coefficient of the term with rate vector $\lambda$ in the sum before clipping.}{}{lem:cloud}
+\ReaderSymbol{proof-lem:cloud}{x_j}{Probe coordinate}{Positive real}
+  {Coordinate $j$ of one of the two probe points. The sign specifies the same shift in the exponent on both axes.}{}{lem:cloud}
+\ReaderAlias{proof-lem:cloud}{x_j}{x_1,x_2}
+\ReaderSymbol{sec:testing}{\lambda_j}{Rate coordinate}{Real}
+  {Coordinate $j$ of a rate vector. Clipping replaces each negative coordinate by zero.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{i_j}{Cut rank}{Integer from zero through $N$}
+  {Last rank included on axis $j$. Rank zero gives an empty prefix.}{}{lem:cloud}
+\ReaderAlias{sec:testing}{i_j}{i_1,i_2}
+\ReaderSymbol{proof-lem:cloud}{y}{Rectangle height}{Real}
+  {Upper endpoint on the second axis in the cumulative mass comparison on the unit square.}{}{lem:cloud}
+\ReaderSymbol{sec:testing}{O}{Order bound}{Upper bound}
+  {An absolute constant times the stated function of the tolerance, for sufficiently small tolerance.}{}{lem:witness}
+\ReaderUse{proof-thm:testing}{sec:intro}{b}
+\ReaderSymbol{sec:testing}{\Theta_{t,k}}{Order of growth}{Two-sided bound}
+  {The expected query cost is bounded above and below by positive multiples of the displayed expression, with constants allowed to depend on $t$ and $k$.}{}{thm:testing}
+\ReaderSymbol{sec:intro}{L}{Function space notation}{Space of functions}
+  {In $L^p$ the exponent specifies the norm used for monotone approximation.}{}{sec:prior}
+\ReaderSymbol{sec:filters}{O}{Order bound}{Upper bound}
+  {Absolute value at most a constant times the given expression. Subscripts indicate the allowed parameter dependence.}{}{sec:filters}
+\ReaderAlias{sec:filters}{O}{O_{A,C,d}}
+\ReaderSymbol{sec:filters}{o_{\ell\to\infty}}{Vanishing bound}{Limit}
+  {The quantity tends to zero as the initial separation exponent increases, uniformly in the last group.}{}{lem:local-filter}
+\ReaderSymbol{proof-lem:interpolation}{(z_i^h e^{z_i y}/h!)_i}{Limiting column}{Real vector}
+  {The divided differences converge to this column. Entry $i$ is the derivative of order $h$ in the parameter $y$ of $e^{z_i y}$, divided by $h!$.}{}{lem:interpolation}
+\ReaderSymbol{sec:filters}{\dd t}{Integration element}{Volume measure}
+  {Lebesgue integration over the interlacing coordinates $t_j$ in the determinant recursion.}{}{lem:interpolation}
+\ReaderAlias{sec:lower}{\E_{Q,\rho}}{\E_{Q,\rho_j}}
+\ReaderSymbol{sec:lower}{O}{Order bound}{Upper bound}
+  {A constant times the indicated quantity bounds the magnitude. Subscripts specify the parameters allowed in the constant.}{}{sec:lower}
+\ReaderAlias{sec:lower}{O}{O_d,O_{d,k},O_{d,k,t,c'},O_m}
+\ReaderSymbol{sec:lower}{C_1}{Range constant}{Positive real}
+  {The construction fits the allowed rate range once $W\ge C_1 GL$.}{}{prop:hiding}
+\ReaderSymbol{sec:lower}{C_3}{Comparison constant}{Positive real}
+  {Bounds the required range after substitution of the block count and width.}{}{prop:hiding}
+\ReaderSymbol{sec:lower}{C_4}{Base constant}{Positive real}
+  {Absorbs the fixed factors into the base raised to the power $\beta_r$.}{}{prop:hiding}
+\ReaderSymbol{sec:lower}{c_0}{Logarithmic constant}{Positive real}
+  {When the range condition fails, this multiple of $\log W$ bounds the budget from below.}{}{prop:hiding}
+\ReaderSymbol{sec:lower}{c_2}{Budget constant}{Positive real}
+  {A small fixed multiplier of $s W^{1/\beta_s}$ used to choose the query cap.}{}{prop:hiding}
+\ReaderUse{sec:testing}{sec:intro}{e}
+\ReaderUse{sec:filters}{sec:intro}{e}
+\ReaderUse{sec:lower}{sec:intro}{e}

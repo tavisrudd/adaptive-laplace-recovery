@@ -1,0 +1,99 @@
+\section{Following the marginal drops}\label{sec:recover}\ReaderPartOf{thm:recovery}
+
+For $1\le i\le d$ let $F_i(u)=Z(u e_i)$, where $e_i$ is the
+$i$th unit vector. Increasing the $i$th coordinate from $u$ to $v$
+with all other coordinates fixed decreases $Z$ by at most
+$F_i(u)-F_i(v)$. Indeed, the other factors in each integrand lie
+between zero and one. We can therefore design the whole grid by
+observing the axes, even though we cannot fill in the grid from
+those observations.
+
+\begin{lemma}[Locating the drops]\label{lem:brackets}
+\uses{def:model}
+Put $\eta=t/(200d)$ and $h=5\eta$. Suppose each reply is within
+$\eta$ of the true value. For an integer $b\ge2$, after $s-1$ batches
+of $O_{d,t}(b)$ queries each, we can specify on each axis a list of
+$O_{d,t}(1+W/b^{s-1})$ points. From their values with the same error
+allowance we can retain $O(1/h)$ knots including zero and one, with
+true drop at most $h+2\eta$ between consecutive retained knots.
+\end{lemma}
+
+\begin{proof}
+Start with a mesh that works for every input. Each exponential on
+an axis has derivative bounded in magnitude by $\min(R,1/u)$ for
+$u>0$. Cut the integral of this bound over $[0,1]$ into increments
+of size $h$, allowing a shorter last increment. Its total is $1+W$.
+Each mesh interval has drop at most $h$.
+
+Store the first reply at a point and use it on every subsequent visit.
+We know the value at zero. Append a fictitious point beyond one with
+reply $-1$. For every level $jh$ with $j$ a positive integer and
+$jh\le1$, maintain an interval of indices with reply at least $jh$
+on the left and strictly less on the right. Initially use the full
+list including the fictitious point. In each batch cut each interval
+into at most $b$ parts as equal in length as possible and query
+the dividing points. Keep the first part with the two required signs.
+The replies need not be monotone. After $s-1$ cuts the number of
+mesh intervals left per level is at most
+$\lceil(\lceil(1+W)/h\rceil+1)/b^{s-1}\rceil$.
+Take all real endpoints of those intervals, together with zero and one.
+
+With the last replies in hand choose an adjacent crossing pair for
+each level and retain its real endpoints together with zero and one.
+If a gap between consecutive retained knots had drop greater than
+$h+2\eta$, a level would lie strictly between the lower value plus
+$\eta$ and the upper value minus $\eta$. By monotonicity of the
+true values its chosen crossing starts before the right knot and
+ends after the left knot. Without a retained interior endpoint the
+gap is a single mesh interval, a contradiction.
+\end{proof}
+
+\begin{proposition}[Fitting a surface]\label{prop:upper}
+The upper bound in Theorem~\ref{thm:recovery} holds with an output
+law on $O_d(t^{-d})$ disclosed sites. If the sites are withheld,
+we can instead return a law of this size on $[0,R]^d$.
+\end{proposition}
+
+\begin{proof}
+Take $b=\lceil W^{1/(s-1+1/d)}\rceil$. In the final batch query
+all products of the lists in Lemma~\ref{lem:brackets} that lie in
+$\Delta$. These include the axis lists. Since $W/b^{s-1}\le b^{1/d}$,
+this batch also costs $O_{d,t}(b)$. When $s=1$ we use the initial
+lists directly.
+
+Fit probability weights on the sites so that the transform agrees
+with the stored replies within $2\eta$ at all retained products in
+the simplex. The input law is feasible. Without the sites use a rate
+grid of spacing at most $\eta$ in each coordinate, including the
+endpoints. Rounding a rate vector to this grid changes its exponential
+by at most $\eta$ since $\sum_i x_i\le1$. Thus the same fit is feasible.
+Take the first feasible vertex in a fixed enumeration of active
+constraints. This is a Borel choice by finite linear algebra. Its
+support has size at most one plus the number of fitted values, since
+an affine dependence among more evaluation vectors would allow a
+two-sided weight perturbation.
+
+At retained products the two transforms agree within $3\eta$.
+The fitted axis drops are consequently at most $h+8\eta$.
+Round each coordinate of an arbitrary point down to a retained knot.
+The resulting corner belongs to the simplex. Returning from that
+corner to the point decreases each transform by an amount in
+$[0,d(h+8\eta)]$. Subtracting the two decreases costs at most the
+length of this interval. Hence
+\[
+ \|\widehat Z-Z\|_{\infty,\Delta}
+ \le 3\eta+d(h+8\eta)\le 0.08t.
+\]
+The floor $2/5$ now gives log error less than $t$ for small $t$.
+\uses{lem:brackets}
+\end{proof}
+
+\begin{corollary}[Precision of a reply]\label{cor:precision}
+The upper bound uses $O(\log(d/t))$ bits per value.
+\end{corollary}
+\begin{proof}
+Divide $[0,1]$ into $\lceil1/\eta\rceil$ equal intervals and return
+the index of the interval containing the value, resolving ties to
+the left. Its midpoint meets the error allowance.
+\uses{prop:upper}
+\end{proof}

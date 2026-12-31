@@ -1,0 +1,23 @@
+{
+  "title": "The Price of Adaptivity in Recovering Multivariate Laplace Transforms",
+  "description": "How much can we save by waiting for earlier point evaluations before choosing the next ones? We obtain matching query bounds for uniform approximation of a multivariate Laplace transform in a given number of batches. A planar compression test needs fewer measurements.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "information-based complexity",
+    "adaptive approximation",
+    "Laplace transforms",
+    "round complexity",
+    "exponential sums"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

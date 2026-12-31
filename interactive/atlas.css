@@ -1,0 +1,14 @@
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1em/1.4 'STIX Two Text',Georgia,serif}
+main{max-width:32em;margin:auto;padding:.5em}
+p{margin:.4em 0}
+svg{display:block;width:100%;font-size:var(--svg);fill:currentColor}
+.axes,.path{stroke:var(--muted);stroke-width:1.2;fill:none}
+.path{stroke:var(--blue);stroke-width:2}
+circle{fill:var(--rust)}
+#guide{stroke-dasharray:3 3}
+.figure-controls{display:flex;gap:.6em;align-items:center}
+input{flex:1;accent-color:var(--rust);min-height:2.3em}
+input:focus-visible{outline:2px solid var(--blue)}
+output>span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#diff{color:var(--rust)}

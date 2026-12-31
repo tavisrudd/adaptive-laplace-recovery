@@ -1,0 +1,468 @@
+\section{Hiding the scales from exact queries}\label{sec:lower}
+\ReaderFocus{prop:hiding}
+
+Consider the two diagonals of the square in the opening example.
+A query far from one of the two relevant scales sees only a small
+difference. With exact observations even that difference could identify
+the diagonal. We add random positive weights at disclosed sites. A small
+translation of these weights will cancel the difference \emph{exactly}
+on an entire list of queries. We use this freedom twice, first to conceal
+a large block of scales, then to conceal the diagonal inside that block.
+
+\begin{definition}[Two choices of core]\label{def:cores}
+\uses{def:model}
+Each core has half its mass at zero. The other half has one of two
+laws, dilated coordinatewise by positive factors. We consider two
+experiments, each with $m$ scale indices.
+\begin{enumerate}
+\item For recovery, $m=d$. Use the uniform law on the points of
+$\{1,2\}^d$ with an even number of twos, or the uniform law on those
+with an odd number. The factors $U_1,\ldots,U_d$ vary independently.
+\item For the planar test in Section~\ref{sec:testing}, $d=2$ and $m=1$. Fix an integer $M\ge2$ and a probability
+$\nu$ on $\{1,\ldots,M\}^2$. Use $\nu$ or the point mass at $(1,1)$,
+with the same factor $U$ on both axes.
+\end{enumerate}
+In either experiment prescribe any fixed lower bound $U_0\ge d$ on
+the factors. The task is to identify the choice from queries to a
+perturbed core. The decoder learns the factors after the last query.
+\end{definition}
+
+We shall keep every transform within $t/100$ of its core in uniform
+value error. In the second experiment we also control which sites can
+appear in the disclosed set. This will allow us to use the same argument
+for a test of compressibility.
+
+\subsection{Moving weights after observations}
+
+Fix the private randomness. Work with the raw jets of $Z$.
+For a fixed list of locations the replies to a law with weights affine
+in a vector $z$ are affine in $z$. Extend the raw replies to the entire
+parameter space, even where the weights become signed. Use Borel default
+decisions on invalid histories.
+A transcript records the locations as well as all raw replies.
+
+\begin{lemma}[Transport of transcripts]\label{lem:transport}
+Suppose two experiments give affine replies in $z$ with the same
+linear part at each location. Declare certain lists good, by a Borel
+rule closed under taking prefixes. For each good list suppose a Borel
+translation vector, depending only on that list, matches the first
+replies at $z$ to the second at the translated point for every $z$.
+Suppose its coordinates are bounded in absolute value by $e_i$.
+
+For any fixed number of queries there is a volume-preserving bijection
+of parameter space which matches the transcripts on good histories.
+In particular the integral of a nonnegative transcript function over
+good histories in $\prod_i[-a_i,a_i]$ under the first experiment is
+at most its integral under the second over
+$\prod_i[-a_i-e_i,a_i+e_i]$, with Lebesgue measure in both.
+\end{lemma}
+\begin{proof}
+Order the points within each batch. For a prefix of length $j$ write
+$w_j$ for its translation and take $w_0=0$. Starting at $z$, perform
+successive translations by $w_j-w_{j-1}$. At each step use the
+\emph{second} experiment at the current parameter to determine the
+previous transcript and the next location. Use zero increment if the
+list through that location is bad. On good prefixes the two vectors
+match the same earlier affine offsets, so their difference belongs to
+the kernel of all earlier rows. Induction now gives the first
+transcript through step $j$ at the second parameter $z+w_j$.
+
+Each step translates within every affine fibre of the previous
+transcript by a vector constant on that fibre. Subtraction gives its
+inverse. To check volume, start with Lebesgue integration on the
+whole space. On each current fibre split its direction space
+orthogonally into the kernel of the next rows restricted to that
+space and the orthogonal complement of this kernel. The complement
+coordinate specifies the next replies injectively, since the rows
+are fixed given the past. By Fubini the inner integral on each new
+fibre is again ordinary Lebesgue integration in its direction space.
+One can choose the bases measurably by orthogonalizing the projected
+rows and then the coordinate vectors in fixed order, skipping zero
+residuals. This includes steps of rank zero. Each translation preserves
+these inner integrals. The composite preserves volume, and the net
+displacement on a good list is its final translation. For a bounded
+number of queries determined by the transcript, sum the integral
+inequality over the possible stopping lengths. The corresponding
+events remain disjoint under the second experiment.
+\end{proof}
+
+\subsection{One block and its windows}
+
+Fix a hard budget of $q\ge1$ queries on every history. Remove empty
+batches and pad at the end to $h=\min(q,r)$ batches. This can be done
+on artificial histories too. Choose a large fixed constant $C_*$ and put
+\begin{equation}\label{eq:blocks}
+ \Phi=\begin{cases}1&r=1,\\
+ (1+4q/(r-1))^{r-1}&r>1,\end{cases}
+ \qquad
+ G=\lceil C_*\Phi\rceil,\qquad
+ L=\lceil C_*(q^{1/m}+\log G)\rceil .
+\end{equation}
+The factor $\Phi$ bounds how many pieces early batches can make
+along one index. We choose $G$ larger by a constant factor. Inside
+the surviving blocks we want $L^m$ window tuples to outnumber the
+$q$ queries. The extra $\log G$ pays for the common perturbation.
+Each index chooses a block $i$ uniformly from $1,\ldots,G$ and
+a window $f$ uniformly from $1,\ldots,L$, all choices independent.
+Take $J$ least with $2^J\ge4L$. With the scales $H_j$ of
+Lemma~\ref{lem:local-filter} put
+\[
+ T=H_0^6,\qquad D=\exp(BL),\qquad U(i,f)=D^i T^f .
+\]
+Here $U(i,f)$ denotes the factor selected by block $i$ and window $f$
+on any axis. Choose $\ell$ large, then $B$ sufficiently large that
+all factors exceed $U_0$. Constants may depend on the fixed experiments,
+$d,t,k$, but are independent of $q,r$.
+
+\begin{lemma}[A fixed query list]\label{lem:windows}
+\uses{def:cores,eq:blocks,lem:transport}
+For each block tuple and each window tuple there are perturbed
+probability laws for both cores parametrized by the same cube $[-1,1]^N$,
+with equal linear parts in the weights. The mass at zero is constant
+across all choices. The value error is at most $t/200$.
+For a fixed list of at most $q$ points and fixed blocks, at least
+$9/10$ of the window tuples are good. On good lists the translations
+of Lemma~\ref{lem:transport} exist with $\sum_i e_i\le\gamma$ for
+any prescribed sufficiently small constant $\gamma>0$.
+\end{lemma}
+\begin{proof}
+For a coordinate of a query multiply its argument by the corresponding
+factor $D^iT^f$ and call the result $y$. It is near if
+$H_0^{-2}<y<H_0^2$. Otherwise use the largest $j\le J$ with
+$y\le H_j^{-2}$ or $y\ge H_j^2$, assigning zero to the last slow
+group. In the parity experiment reject a point near on every axis.
+Otherwise assign it to a single axis with the largest available $j$,
+breaking ties by axis order. In the planar experiment reject a point
+near on either axis and assign each remaining point to both axes.
+
+Require no rejection and at most $n_j=A2^{2dj}$ entries in each
+group on each axis. Use multiplicity $k+1$ at distinct assigned
+arguments and include a permanent zero of multiplicity one in each
+slow group, taking the maximum at a queried zero. These conditions
+persist for prefixes. For a fixed point, rejection concerns $O_d(1)$
+window tuples since the near bands are disjoint. An assignment to
+$j<J$ concerns $O_d(2^{mj})$ tuples. Indeed in the parity case
+\emph{every} scaled coordinate lies between $H_{j+1}^{-2}$ and
+$H_{j+1}^2$, an interval covering $O(2^j)$ choices on each axis.
+In the planar case just the assigned coordinate restricts the shared
+index. Choose $A\ge 2(k+2)$ so the last group fits the whole list.
+A union bound for rejections and the expectation bound for each
+group divided by its available capacity give failure probability at most
+\[
+ O_{d,k}\left(\frac q{L^m}
+ \left(1+\sum_{j<J}2^{(m-2d)j}\right)\right)\le 1/10
+\]
+for large enough $C_*$.
+
+Before dilation the difference of the parity cores is
+$2^{-d}(\delta_1-\delta_2)^{\otimes d}$. Correct each factor by
+Lemma~\ref{lem:local-filter} on its assigned list. At each point one
+factor now vanishes through order $k$, so every requested product
+derivative vanishes. For the planar pair average the identity
+\[
+ \delta_{(\xi,\zeta)}-\delta_{(1,1)}
+ =(\delta_\xi-\delta_1)\otimes\delta_\zeta
+   +\delta_1\otimes(\delta_\zeta-\delta_1)
+\]
+against $\nu/2$ and correct each difference on its axis. Dilation
+preserves the cancellations at the original query points by the
+chain rule.
+
+Thus adding a signed correction $\sum_i c_i v_i$ to the first core
+matches the second on the list. This correction has total mass zero.
+Its $N$ directions $v_i$ of variation at most one and bounds
+$|c_i|\le u_i$ are fixed before the list is chosen, with
+$\sum_i\sqrt{u_i}\le\gamma$ on increasing $\ell$. Indeed, expand
+the products, splitting any uncorrected difference into its atoms.
+The sums of square roots multiply under products and add under
+concatenation. Each added term includes at least one scalar correction,
+and the planar average uses only a fixed finite set.
+
+Use a reserve at the vector of block factors $D^i$, one coordinate
+per physical axis. Transfer $4\gamma$ there from zero. For each
+$u_i>0$ add to both cores
+\[
+ \sqrt{u_i}\,(2|v_i|+z_i v_i),\qquad -1\le z_i\le1,
+\]
+paying its mass from the reserve. These are nonnegative measures,
+costing at most $3\gamma$ in total. The net transfer from zero
+changes values by at most $4\gamma\le t/200$.
+Translating the second parameter by $-c_i/\sqrt{u_i}$ in each
+coordinate matches the first replies. The reserve is unchanged
+because the total correction mass is zero. Take $e_i=\sqrt{u_i}$.
+\uses{lem:local-filter}
+\end{proof}
+
+\subsection{Moving between blocks}
+
+A rectangle is a product of $m$ contiguous block intervals. A list
+\emph{avoids} a rectangle if, for each query coordinate $x$ and its
+corresponding interval $[a,b]$, either
+$D^b x\le D^{-1/3}$ or $D^a x\ge D^{1/3}$.
+In the plane with one index both coordinates use the same interval,
+but may take different alternatives.
+
+\begin{lemma}[A common disclosed set]\label{lem:blocks}
+\uses{def:cores,lem:windows}
+One can add the same random background to all the preceding laws,
+using a unit cube of dimension $P$, so that all have the same
+support, log rates at most $O(GL)$ on nonzero sites, and mass at
+zero greater than $2/5$. The background changes values by at most
+$t/200$. For any fixed rectangle, any two laws before this addition
+with blocks in the rectangle, and any avoiding list of at most $q$
+queries, translations of the background match all replies with
+coordinate displacements at most
+\[
+ \eta=\frac1{100P(q+1)}.
+\]
+In the one-index experiment the disclosed set includes zero and
+$(U,U)$. Divide any disclosed site by the
+active factor $U$. It has a coordinate at most one or greater than
+$M$, or is a point of $\operatorname{supp}\nu$ shifted backwards by
+at most one in each coordinate.
+\end{lemma}
+\begin{proof}
+Every coordinate of a nonzero site in block $i$ lies in
+$[D^i/2,D^i\exp(cL)]$ for a fixed $c$ independent of $B$.
+Indeed $2^J<8L$, and after division by $D^i$ all rates lie on
+the lattice of spacing $1/H_J$ by Lemma~\ref{lem:local-filter}
+and the integrality of $T$. This also bounds the number of distinct
+rates per block by $\exp(O(L))$.
+
+For fixed local parameters the two laws have identical mass at zero.
+Couple the remaining masses by their normalized product. For each pair
+of atoms write the difference as a sum along the following path.
+Move the first atom to its reserve, then between the two reserves,
+then from the second reserve to its atom. On each atom-to-reserve
+path change the coordinates in order, reversing the path on the way
+out. Change one coordinate at a time between reserves as well.
+Every step is a scalar difference with fixed partners. On the
+interval for the changed coordinate, Lemma~\ref{lem:block-filter}
+corrects that difference, hence matches every requested joint
+derivative after tensoring with the fixed partners. Averaging over
+the coupling gives a Borel correction of mass zero and variation
+at most
+\[
+ O_d\left(n e^{(c-p)L}+n\exp(-D^{1/3}/(8n))\right),
+ \qquad n=(q+1)(k+1).
+\]
+
+Take the union of the nonzero sites of both perturbed cores for
+every choice of blocks and windows, and all correction
+sites for these paths and all rectangles containing the endpoint
+blocks. Keep the specified partners at every step. Its cardinality
+$P$ is at most $\exp(c'L)$ with $c'$ independent of $p,B$.
+In fact the block and interval choices are polynomial in $G$ for
+fixed $d$, and each step adds at most $(n+2)(n+1)$ rates from
+the interpolation nodes, endpoints and their shifts. Both
+$\log G$ and $\log n$ are $O_{d,k}(L)$. The largest rate is at most
+$D^G\exp(pL)(n+1)^2$ for $p>c$.
+
+Give each of these $P$ sites mass $\alpha(3+z_i)$ from zero, with
+$\alpha=t/(1000P)$ and independent uniform $z_i$ on $[-1,1]$.
+The total cost is at most $t/250$. Together with the reserve this
+leaves more than $2/5$ at zero for small $t$. Choose $p$ sufficiently
+large, then $B$ sufficiently large, that the variation bound above
+is at most $\alpha\eta$. This is possible uniformly since
+$1/(\alpha\eta)\le\exp(O_{d,k,t,c'}(L))$ and $D=\exp(BL)$.
+The scalar filter hypotheses hold by the same choices, in particular
+$n^2\exp((p-B/3)L)\le1$. Translate by the signed site corrections
+divided by $\alpha$, with sign chosen to match the replies.
+Their sum is zero, so the mass at zero stays fixed.
+
+It remains to check the planar restriction. An unchanged partner
+in another block falls outside $(1,M]$ after division by $U$,
+as does a reserve coordinate in any block. Thus no step between
+reserves contributes a pair in $(1,M]^2$. On a path from an atom to
+its reserve only the first step can contribute, with the unchanged
+second coordinate in the active block. The interval then contains
+that block, so the interpolation nodes $D^b\exp(pL)j^2$, even
+after backward shifts of at most $D^a/8$, exceed $MU$.
+A shifted reserve endpoint is still too small. This leaves only a
+local pair in the active block, with a possible extra backward
+shift of at most one eighth of the block factor in its first coordinate.
+
+In the first tensor term of the planar correction the second
+coordinate is an original rate. To lie in $(1,M]$ it must come
+from the active window, since $T>2M$. Then the first coordinate
+either comes from a rate at least $H_0/8$ before shifts, which
+overflows for $H_0/8-1>M$, or comes from the original pair or a
+singleton. In the second tensor term the first coordinate is a
+singleton. Even with the extra shift, a singleton is too small
+if drawn from the active or an earlier window and too large if
+drawn from a later one.
+Thus only original pairs survive, with total shift less than
+$1/2+1/8$ in active units. The same check with shifts zero covers
+the unmodified sites.
+\uses{lem:local-filter,lem:block-filter}
+\end{proof}
+
+\subsection{Counting the first encounters}
+
+Use independent uniform local and background cubes. Call a block
+$i$ near a coordinate $x$ when $D^{-1/3}<D^ix<D^{1/3}$.
+Before the last batch, stop tracking a block tuple as soon as any
+coordinate is near its block. For tuples still being tracked, the
+crucial question is how many windows the complete list can reach.
+We must justify averaging over windows even though the list depends
+on earlier replies.
+
+\begin{lemma}[First encounters]\label{lem:count}
+\uses{eq:blocks,lem:windows,lem:blocks}
+For either choice of core the probability of stopping before batch
+$h$, or surviving with a bad complete list in
+Lemma~\ref{lem:windows}, is at most
+\[
+ e^{1/100}\left(\frac{m\Phi}{G}+\frac1{10}\right).
+\]
+\end{lemma}
+\begin{proof}
+Begin with the whole rectangle. For each batch $j<h$ of size $b_j$,
+split each active rectangle along every index axis. Each query
+coordinate cuts the corresponding interval into its small, near
+and large portions, using at most two cuts even if the near portion
+is empty. A near portion is a singleton. Refining all these cuts
+gives at most $1+4b_j$ pieces per axis, allowing two coordinates
+per index. Take all products. Freeze children hit by a near test,
+recording the hit axes, and carry frozen rectangles forward unchanged.
+The remaining rectangles are avoided by all queries so far.
+All choices through this split are known before batch $j$ answers.
+
+Write $Q$ for a rectangle, keeping its ancestry and frozen status
+as part of its identity. There are only finitely many such histories.
+Choose for each a fixed reference law from its blocks, fixing the
+local parameters and leaving just the global background random.
+Let $\E_{Q,\rho}$ use this reference with background cube of radius
+$\rho$. Put $\rho_j=1+(h-j)\eta$. For a subset $S$ of index axes,
+let $M_S(Q)$ be the product of the lengths in $S$, counting indices.
+Along the path to $Q$ let $V_j$ be the product of $1+4b_i$ through
+step $j$, including the freezing step but with factors one thereafter.
+
+On axes in $S$ the lengths of the pieces add to the parent length.
+On the remaining axes we count pieces, so we divide once per such
+axis by the bound on their number. At level $0\le j<h$ we claim
+\begin{equation}\label{eq:weighted-count}
+ \sum_Q M_S(Q)\rho_j^P
+ \E_{Q,\rho_j}\left[
+ \frac{\mathbf 1_{\{Q\text{ occurs}\}}}{V_j^{m-|S|}}\right]
+ \le \rho_0^P G^{|S|}.
+\end{equation}
+At the root this is equality. For a child at step $j$, its
+occurrence and divisor use only replies through $j-1$, which on
+this event avoid its active parent. By Lemmas~\ref{lem:transport}
+and~\ref{lem:blocks} we may bound the weighted integral by that
+under the parent reference with radius $\rho_{j-1}$. Indeed the
+factor $\rho_j^P$ converts the expectation into Lebesgue integration
+divided by $2^P$. For an already frozen parent use the same reference
+and inclusion of cubes. Under the parent law sum over children
+pointwise. Lengths add on the axes in $S$. On the other axes the
+new divisor cancels the maximum number of pieces. This proves
+\eqref{eq:weighted-count} by induction.
+
+Consider the final level $h-1$. For each block tuple in a frozen
+rectangle, fix its true window tuple and local parameters. Transport
+the freezing event to the rectangle reference from radius one to
+$\rho_{h-1}=1+\eta$, using only the prefix \emph{before} the hit.
+That prefix avoids the entire rectangle. If axis $i$ was hit,
+the number of block tuples in the rectangle is $M_S(Q)$ with
+$S$ all axes except $i$. Moreover $V_{h-1}\le \Phi$ on every path by
+the arithmetic-geometric mean inequality, padding to $r-1$ factors
+with ones, with the empty product one. After averaging the fixed
+parameters and dividing by $G^m$, \eqref{eq:weighted-count} bounds
+the cost by $\rho_0^P \Phi/G$ per hit axis.
+
+On a surviving rectangle, the complete list is known from the
+prefix through $h-1$. Transport occurrence together with failure
+of the window conditions to the rectangle reference using that
+prefix. Only now average over the true windows and local parameters.
+At each reference transcript and fixed true block tuple the bad
+fraction is at most $1/10$ by Lemma~\ref{lem:windows}. Taking $S$
+to be all axes in \eqref{eq:weighted-count} gives a total cost
+at most $\rho_0^P/10$. Since $\rho_0^P\le e^{1/100}$ this proves
+the claim, including $h=1$ when the first list is already fixed.
+\uses{lem:transport,lem:blocks,lem:windows,eq:blocks}
+\end{proof}
+
+\subsection{The query lower bound}
+
+\begin{proposition}[Cost of identifying the core]\label{prop:hiding}
+\uses{def:model,def:cores}
+In each experiment of Definition~\ref{def:cores}, for all sufficiently
+large $R$ and every $r$, there are two distributions of inputs,
+one for each choice, with the same disclosed support. The transforms
+are within $t/100$ of their respective cores in uniform value error.
+In the second experiment the support contains zero and $(U,U)$.
+Every site in that support divided by $U$ has a
+coordinate outside $(1,M]$ or is a point of $\operatorname{supp}\nu$
+shifted backwards by at most one per coordinate.
+
+Any procedure identifying the choice with probability at least $2/3$
+on each input, even given the factors at decoding, has worst expected
+cost at least a constant times
+\[
+ s W^{1/(s-1+1/m)} .
+\]
+The constant and threshold may depend on the fixed experiment,
+$d,t,k$, but not on $r$.
+\end{proposition}
+\begin{proof}
+First fix $q\ge1$. The construction is admissible whenever
+$W\ge C_1 GL$ for a fixed $C_1$, by Lemma~\ref{lem:blocks}.
+For a procedure capped at $q$, compare the probabilities of any
+event in the transcript, coins and hidden indices. Under the first
+choice discard early block hits and bad surviving lists at the cost of
+Lemma~\ref{lem:count}. Fix the indices, coins and global background.
+For the remaining lists apply Lemma~\ref{lem:transport} to the local
+cube of Lemma~\ref{lem:windows}. The full list is good on the event
+being compared, so every prefix satisfies the local conditions.
+The matching translation may depend on the replies. Its image still
+lies inside a single box of radii $1+e_i$ fixed before the replies.
+Outside the unit cube that box costs at most
+$\prod_i(1+e_i)-1\le e^\gamma-1$ in normalized volume.
+Inside, the matched event is counted under the second choice.
+
+Averaging back shows that the first probability exceeds the second
+by at most
+\[
+ e^{1/100}(m\Phi/G+1/10)+e^\gamma-1<1/4
+\]
+for large $C_*$ and small $\gamma$. For the event of guessing the
+first choice, this bounds success with equal prior probabilities by
+$5/8$. In particular the auxiliary information at decoding cannot
+remove the obstruction.
+
+We check that a suitable $q$ fits the rate cap uniformly. Write
+$\beta_j=j-1+1/m$. If $W<C_1 GL$, then $q\ge c_0\log W$
+for some $c_0>0$, since $\Phi\le e^{4q}$ in \eqref{eq:blocks}.
+This suffices to give $q\ge c_2sW^{1/\beta_s}$ if
+$r\ge\lceil\log W\rceil$ or $q<r$. Indeed in either case
+$s$ is comparable to $\log W$ and $W^{1/\beta_s}$ is bounded.
+For $r=1$ use $GL=O(q^{1/m})$. Otherwise $2\le r=s\le q$,
+and $\log G=O_m(r q^{1/m})$ gives
+\[
+ C_1 GL\le C_3 r (9q/r)^{r-1}q^{1/m}
+ \le (C_4 q/r)^{\beta_r}.
+\]
+The last step absorbs $r^{1+1/m}$ into a fixed exponential in
+$\beta_r$. Reducing $c_2$ if needed gives the same lower estimate
+on $q$ in every case.
+
+Consequently $q=\lfloor(c_2/2)sW^{1/\beta_s}\rfloor$ fits and
+is positive for large $W$, uniformly since $sW^{1/s}\ge\log W$.
+Use the input distributions for this $q$. A procedure of worst
+expected cost at most $q/32$ can be stopped before it would exceed
+$q$, on all histories, with an arbitrary decision then. It loses
+at most $1/32$ in success by the expectation bound. Since
+$2/3-1/32>5/8$, this is impossible.
+\uses{lem:blocks,lem:windows,lem:transport,lem:count,eq:blocks}
+\end{proof}
+
+\paragraph{Lower bound in Theorem~\ref{thm:recovery}.}
+At $x=(1/U_1,\ldots,1/U_d)\in\Delta$ the two parity cores differ by
+$2^{-d}(e^{-1}-e^{-2})^d$ in value. Since the core values are at most
+one, their logarithms differ by at least this much. The perturbations
+in Proposition~\ref{prop:hiding} change logarithms by at most $t/40$
+by the floor $2/5$. For sufficiently small $t$ depending on $d$,
+reading the reconstructed log at this one point and choosing the
+closer core therefore identifies the parity whenever recovery succeeds.
+Proposition~\ref{prop:hiding} with $m=d$ proves the lower bound.
