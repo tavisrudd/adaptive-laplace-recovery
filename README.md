@@ -1,5 +1,7 @@
 # The Price of Adaptivity in Recovering Multivariate Laplace Transforms
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25817609-blue.svg)](https://doi.org/10.5281/zenodo.25817609) · Originally published 2026-12-31 ([10.5281/zenodo.25817610](https://doi.org/10.5281/zenodo.25817610))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/adaptive-laplace-recovery/main.pdf) · [TeX source](main.tex) · [Try the two laws](https://tavisrudd.github.io/adaptive-laplace-recovery/interactive/pairing.html)
@@ -35,7 +37,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *The Price of Adaptivity in Recovering Multivariate Laplace Transforms*, December 2026.
+Tavis Rudd, *The Price of Adaptivity in Recovering Multivariate Laplace Transforms*, December 2026, DOI [10.5281/zenodo.25817609](https://doi.org/10.5281/zenodo.25817609).
 
 ## License
 
